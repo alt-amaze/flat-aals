@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flat Duty Roster • Altamash, Akshay & Subhranshu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FDFBF7',
+            navy: '#1E293B',
+            navySoft: '#334155',
+            altamashBg: '#DBEAFE',
+            altamashText: '#1E40AF',
+            akshayBg: '#DCFCE7',
+            akshayText: '#166534',
+            subhranshuBg: '#F3E8FF',
+            subhranshuText: '#6B21A8',
+            rulesBg: '#FEF3C7',
+            rulesBorder: '#FDE68A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .soft-card {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(30, 41, 59, 0.09);
+      box-shadow: 0 6px 24px -6px rgba(30, 41, 59, 0.06);
+    }
+    .pastel-badge-Altamash {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid rgba(30, 64, 175, 0.18);
+    }
+    .pastel-badge-Akshay {
+      background-color: #DCFCE7;
+      color: #166534;
+      border: 1px solid rgba(22, 101, 52, 0.18);
+    }
+    .pastel-badge-Subhranshu {
+      background-color: #F3E8FF;
+      color: #6B21A8;
+      border: 1px solid rgba(107, 33, 168, 0.18);
+    }
+    .pastel-badge-Break {
+      background-color: #DCFCE7;
+      color: #166534;
+      border: 1px solid rgba(22, 101, 52, 0.18);
+    }
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeError 0.35s ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 antialiased selection:bg-altamashBg selection:text-altamashText">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-navy/10">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Brand Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-navy text-white flex items-center justify-center shrink-0 shadow-xs">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-display font-extrabold text-base sm:text-xl text-navy tracking-tight truncate">
+            Flat Duty Roster
+          </h1>
+          <p class="text-[11px] sm:text-xs text-navy/60 font-medium truncate">
+            Clean Flat • Happy Home • Equal Responsibility
+          </p>
+        </div>
+      </div>
+
+      <!-- Locked User Badge & Share Sync Link -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="headerLockedBadge" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold bg-cream text-navy border border-navy/15" title="Locked roommate identity">
+          🔒 Setup
+        </span>
+        <button type="button" onclick="shareSyncLink()" class="px-3 py-1.5 rounded-full bg-navy hover:bg-navySoft text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition active:scale-95">
+          <span>🔗</span>
+          <span class="hidden sm:inline">Share Sync Link</span>
+          <span class="sm:hidden">Sync Link</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-3xl mx-auto px-4 pb-2.5">
+      <nav class="grid grid-cols-3 gap-1.5 bg-cream p-1 rounded-2xl border border-navy/10">
+        <button type="button" id="nav-today" onclick="switchTab('today')" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-navy text-white shadow-xs">
+          ✨ Today & Live
+        </button>
+        <button type="button" id="nav-roster" onclick="switchTab('roster')" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-navy/70 hover:text-navy">
+          📅 Full Roster
+        </button>
+        <button type="button" id="nav-rules" onclick="switchTab('rules')" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-navy/70 hover:text-navy">
+          💸 Rent & Rules
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-3xl mx-auto px-4 pt-4 space-y-5">
+
+    <!-- Sync Import Banner (shown briefly when state loaded from shared URL) -->
+    <div id="syncLoadedBanner" class="hidden rounded-2xl p-3.5 bg-akshayBg/80 border border-akshayText/20 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="text-lg">🔄</span>
+        <p class="text-xs sm:text-sm font-bold text-akshayText" id="syncLoadedMessage">
+          Synced latest roster updates from shared link!
+        </p>
+      </div>
+      <button type="button" onclick="document.getElementById('syncLoadedBanner').classList.add('hidden')" class="text-xs font-bold text-akshayText/70 hover:text-akshayText px-2 py-1">✕</button>
+    </div>
+
+    <!-- ==================== TAB 1: TODAY & LIVE ==================== -->
+    <section id="tab-today" class="space-y-4">
+
+      <!-- Date Header & Preview Date Selector -->
+      <div class="soft-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="dateContextTag" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-altamashBg text-altamashText">
+              TODAY
+            </span>
+            <span class="text-xs font-semibold text-navy/55" id="savedStatusText">Saved locally ✓</span>
+          </div>
+          <h2 class="font-display font-extrabold text-xl sm:text-2xl text-navy mt-1" id="selectedDateHeading">
+            Thursday, Dec 10, 2026
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="datePreviewPicker" class="text-xs font-bold text-navy/65 whitespace-nowrap">Preview Date:</label>
+          <input type="date" id="datePreviewPicker" onchange="onPreviewDateChange(this.value)" class="px-3 py-1.5 rounded-xl bg-cream border border-navy/15 text-xs font-bold text-navy focus:outline-none focus:border-navy" />
+          <button type="button" id="resetTodayBtn" onclick="resetToToday()" class="hidden px-2.5 py-1.5 rounded-xl bg-rulesBg text-navy text-xs font-bold border border-rulesBorder">
+            Today
+          </button>
+        </div>
+      </div>
+
+      <!-- CARD 1: Daily Kitchen Maintenance -->
+      <div class="soft-card rounded-3xl overflow-hidden">
+        <div class="bg-navy text-white px-5 py-3.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">👨‍🍳</span>
+            <div>
+              <h3 class="font-display font-bold text-base leading-tight">Daily Kitchen Maintenance</h3>
+              <p class="text-[11px] text-white/75">5–10 mins • Compulsory even if you didn't cook</p>
+            </div>
+          </div>
+          <button type="button" onclick="openSwapModal()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition flex items-center gap-1">
+            <span>🔄</span>
+            <span>Swap Duty</span>
+          </button>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-navy/50">Assigned Person</p>
+              <div class="flex items-center gap-2 mt-1">
+                <span id="kitchenPersonBadge" class="px-4 py-1.5 rounded-full text-sm font-extrabold pastel-badge-Altamash">
+                  Altamash
+                </span>
+                <span id="kitchenSwappedTag" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rulesBg text-navy border border-rulesBorder">
+                  Swapped (Rule #6)
+                </span>
+              </div>
+              <p id="kitchenCompletionMeta" class="text-xs text-navy/60 font-medium mt-1.5">
+                Pending completion
+              </p>
+            </div>
+
+            <button type="button" id="kitchenDoneBtn" onclick="toggleDailyDuty('kitchen')" class="w-full sm:w-auto px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold border transition active:scale-95 bg-cream hover:bg-akshayBg/60 border-navy/15 text-navy">
+              ⬜ Mark Done
+            </button>
+          </div>
+
+          <!-- Quick Add Note for Selected Date -->
+          <div class="pt-3 border-t border-navy/10 flex flex-col sm:flex-row gap-2">
+            <input type="text" id="dailyNoteInput" placeholder="Add a quick note for today (e.g., cleaned stove & sink)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-cream border border-navy/15 text-xs sm:text-sm text-navy focus:outline-none focus:border-navy" />
+            <button type="button" onclick="saveDailyNote()" class="px-4 py-2.5 rounded-xl bg-navy/10 hover:bg-navy/15 text-navy text-xs font-extrabold transition">
+              Save Note
+            </button>
+          </div>
+          <p id="savedDailyNoteDisplay" class="hidden text-xs font-semibold text-navy/80 bg-cream px-3.5 py-2 rounded-xl border border-navy/10"></p>
+        </div>
+      </div>
+
+      <!-- CARD 2: Utensils Washing — AALS Rotation -->
+      <div class="soft-card rounded-3xl overflow-hidden">
+        <div class="bg-[#1E3A3A] text-white px-5 py-3.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">🍲</span>
+            <div>
+              <h3 class="font-display font-bold text-base leading-tight">Utensils Washing • AALS Rotation</h3>
+              <p class="text-[11px] text-white/80">Cycle: Akshay → Altamash → Subhranshu</p>
+            </div>
+          </div>
+          <span id="utensilsWashCounterBadge" class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold">
+            0 washes
+          </span>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <!-- 3-Step Visual Cycle -->
+          <div class="grid grid-cols-3 gap-2" id="aalsCycleTrack">
+            <!-- Rendered via JS -->
+          </div>
+
+          <!-- Active Turn Box -->
+          <div class="rounded-2xl bg-cream p-4 border border-navy/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-navy/50">Current Turn</p>
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                <span id="utensilsCurrentBadge" class="px-4 py-1 rounded-full text-sm font-extrabold pastel-badge-Akshay">
+                  Akshay
+                </span>
+                <span class="text-xs font-semibold text-navy/65" id="utensilsNextLabel">
+                  Next up: Altamash
+                </span>
+              </div>
+            </div>
+
+            <button type="button" onclick="advanceUtensilsRotation()" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-navy hover:bg-navySoft text-white text-xs sm:text-sm font-extrabold shadow-xs transition active:scale-95">
+              Mark Washed & Next →
+            </button>
+          </div>
+
+          <!-- Last 5 Wash Logs -->
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-navy/50">Last 5 Wash Logs</p>
+            <div id="utensilsLogsList" class="space-y-1.5">
+              <p class="text-xs text-navy/50 italic">No washes logged yet. Tap "Mark Washed & Next →" after washing!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 & CARD 4: Basin Net Cleaning & Dustbin Management -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+        <!-- CARD 3: Basin Net Cleaning (5-Day Monthly Interval) -->
+        <div id="basinCard" class="soft-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-navy/60 flex items-center gap-1.5">
+                <span>🚰</span> Basin Net Cleaning
+              </span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cream text-navy/70 border border-navy/10">
+                5-Day Interval
+              </span>
+            </div>
+
+            <div id="basinStatusArea" class="pt-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div id="basinActionArea">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- CARD 4: Dustbin Management (Monthly Schedule) -->
+        <div id="dustbinCard" class="soft-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-navy/60 flex items-center gap-1.5">
+                <span>🗑️</span> Dustbin Management
+              </span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cream text-navy/70 border border-navy/10">
+                Monthly
+              </span>
+            </div>
+
+            <div id="dustbinStatusArea" class="pt-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div id="dustbinActionArea">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CARD 5: Monthly Rent Tracker (Rule #8) -->
+      <div class="soft-card rounded-3xl overflow-hidden">
+        <div class="bg-rulesBg px-5 py-3.5 border-b border-rulesBorder flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">💸</span>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-extrabold text-base text-navy">Monthly Rent Tracker</h3>
+                <span id="rentUrgencyBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-200">
+                  ⏰ Due Before 2nd!
+                </span>
+              </div>
+              <p class="text-xs text-navy/75 font-medium">Rule #8: Pay rent before 2nd of every month</p>
+            </div>
+          </div>
+          <span id="rentActiveMonthBadge" class="px-3 py-1 rounded-full bg-white text-navy text-xs font-extrabold border border-navy/10">
+            December 2026
+          </span>
+        </div>
+
+        <div class="p-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="rentPillsContainer">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Bar -->
+      <div class="soft-card rounded-3xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="text-xs text-navy/70 font-medium">
+          <strong class="text-navy">Share with Akshay & Subhranshu:</strong> Copy a formatted WhatsApp update or send a Sync Link with your latest changes.
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="copyWhatsAppUpdate()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl bg-akshayBg hover:brightness-95 text-akshayText border border-akshayText/20 text-xs font-extrabold flex items-center justify-center gap-1.5 transition active:scale-95">
+            <span>💬</span>
+            <span>Copy WhatsApp Update</span>
+          </button>
+          <button type="button" onclick="shareSyncLink()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-2xl bg-altamashBg hover:brightness-95 text-altamashText border border-altamashText/20 text-xs font-extrabold flex items-center justify-center gap-1.5 transition active:scale-95">
+            <span>🔗</span>
+            <span>Share Sync Link</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: FULL ROSTER ==================== -->
+    <section id="tab-roster" class="hidden space-y-5">
+
+      <!-- 1. Daily Kitchen Maintenance Table -->
+      <div class="soft-card rounded-3xl overflow-hidden">
+        <div class="bg-navy text-white px-5 py-3.5 flex items-center gap-2.5">
+          <span class="text-xl">👨‍🍳</span>
+          <div>
+            <h3 class="font-display font-bold text-base">Daily Kitchen Maintenance (5–10 mins)</h3>
+            <p class="text-[11px] text-white/75">Compulsory even if you didn't cook</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-cream border-b border-navy/10 text-xs font-extrabold text-navy/70">
+                <th class="py-3 px-5">Day</th>
+                <th class="py-3 px-5">Responsible Person</th>
+              </tr>
+            </thead>
+            <tbody id="fullKitchenTable" class="divide-y divide-navy/10 text-sm">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. Cooking & Utensils Table -->
+      <div class="soft-card rounded-3xl overflow-hidden">
+        <div class="bg-[#1E3A3A] text-white px-5 py-3.5 flex items-center gap-2.5">
+          <span class="text-xl">🥘</span>
+          <div>
+            <h3 class="font-display font-bold text-base">Cooking & Utensils</h3>
+            <p class="text-[11px] text-white/75">Shared Flat Responsibilities</p>
+          </div>
+        </div>
+        <div class="divide-y divide-navy/10 text-sm">
+          <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span class="font-extrabold text-navy">Cooking</span>
+            <span class="text-navy/80 font-semibold">All three contribute as per availability.</span>
+          </div>
+          <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span class="font-extrabold text-navy">Utensils Washing</span>
+            <span class="font-bold text-navy">
+              AALS rotation: <span class="px-2 py-0.5 rounded-full text-xs pastel-badge-Akshay">Akshay</span> - <span class="px-2 py-0.5 rounded-full text-xs pastel-badge-Altamash">Altamash</span> - <span class="px-2 py-0.5 rounded-full text-xs pastel-badge-Subhranshu">Subhranshu</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 & 4. Basin Net & Dustbin Schedules Side-by-Side -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Basin Net Cleaning -->
+        <div class="soft-card rounded-3xl overflow-hidden">
+          <div class="bg-navy text-white px-5 py-3.5 flex items-center gap-2.5">
+            <span class="text-xl">🚰</span>
+            <div>
+              <h3 class="font-display font-bold text-base">Basin Net Cleaning</h3>
+              <p class="text-[11px] text-white/75">5-Day Monthly Interval (No Dustbin Overlap)</p>
+            </div>
+          </div>
+          <div class="divide-y divide-navy/10" id="fullBasinTable">
+            <!-- Rendered via JS -->
+          </div>
+          <div class="bg-cream px-5 py-2.5 text-xs font-semibold text-navy/70 border-t border-navy/10">
+            ✨ Clean the washbasin net on the assigned day.
+          </div>
+        </div>
+
+        <!-- Dustbin Management -->
+        <div class="soft-card rounded-3xl overflow-hidden">
+          <div class="bg-navy text-white px-5 py-3.5 flex items-center gap-2.5">
+            <span class="text-xl">🗑️</span>
+            <div>
+              <h3 class="font-display font-bold text-base">Dustbin Management</h3>
+              <p class="text-[11px] text-white/75">Monthly Schedule</p>
+            </div>
+          </div>
+          <div class="divide-y divide-navy/10" id="fullDustbinTable">
+            <!-- Rendered via JS -->
+          </div>
+          <div class="bg-cream px-5 py-2.5 text-xs font-semibold text-navy/70 border-t border-navy/10">
+            ✨ Take out the dustbin as per schedule.
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity & Swap History -->
+      <div class="soft-card rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-extrabold text-base text-navy">📜 Recent Activity & Swap Log</h3>
+          <span class="text-xs font-semibold text-navy/50" id="activityCountLabel">0 entries</span>
+        </div>
+        <div id="activityHistoryList" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+          <p class="text-xs text-navy/50 italic">No activity recorded yet.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 3: RENT & RULES ==================== -->
+    <section id="tab-rules" class="hidden space-y-5">
+
+      <!-- Monthly Rent History & Status -->
+      <div class="soft-card rounded-3xl overflow-hidden">
+        <div class="bg-rulesBg px-5 py-4 border-b border-rulesBorder flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">🏠</span>
+            <div>
+              <h3 class="font-display font-extrabold text-lg text-navy">Monthly Rent History</h3>
+              <p class="text-xs font-semibold text-navy/75">Pay rent before 2nd of every month (Rule #8)</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-5 space-y-3" id="rentHistoryContainer">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- All 8 Rules & Guidelines -->
+      <div class="soft-card rounded-3xl overflow-hidden">
+        <div class="bg-rulesBg px-5 py-4 border-b border-rulesBorder flex items-center gap-3">
+          <span class="text-2xl">🧹</span>
+          <div>
+            <h3 class="font-display font-extrabold text-lg text-navy">Rules & Guidelines</h3>
+            <p class="text-xs font-semibold text-navy/75">Let's keep our home clean together! 💛</p>
+          </div>
+        </div>
+
+        <div class="p-5 space-y-2.5" id="allRulesContainer">
+          <!-- Rendered via JS -->
+        </div>
+
+        <div class="bg-akshayBg/60 px-5 py-4 border-t border-navy/10 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-display font-extrabold text-sm text-navy">🤝 Equal Effort, Better Living!</span>
+          <span class="text-xs font-bold text-navy/65">Altamash • Akshay • Subhranshu</span>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================== 3-DIGIT ROOM PIN GATE MODAL ==================== -->
+  <div id="pinGateModal" class="hidden fixed inset-0 z-50 bg-navy/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="pinGateCard" class="bg-white rounded-3xl max-w-sm w-full p-6 border-2 border-navy/15 shadow-2xl space-y-5 text-center">
+      <div class="space-y-1.5">
+        <div class="w-12 h-12 rounded-2xl bg-altamashBg text-altamashText text-2xl flex items-center justify-center mx-auto border border-altamashText/20">
+          🔑
+        </div>
+        <h2 class="font-display font-extrabold text-xl text-navy">Flat Room PIN</h2>
+        <p class="text-xs text-navy/70 leading-relaxed">
+          Enter the 3-digit flat PIN to unlock the roster on this device.
+        </p>
+      </div>
+
+      <!-- 3-Box Numeric PIN Input -->
+      <div class="flex items-center justify-center gap-3" id="pinBoxesContainer">
+        <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" id="pinDigit0" autocomplete="off" aria-label="PIN digit 1"
+          class="w-14 h-16 rounded-2xl bg-cream border-2 border-navy/20 text-center font-display font-extrabold text-2xl text-navy focus:outline-none focus:border-navy focus:bg-white transition" />
+        <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" id="pinDigit1" autocomplete="off" aria-label="PIN digit 2"
+          class="w-14 h-16 rounded-2xl bg-cream border-2 border-navy/20 text-center font-display font-extrabold text-2xl text-navy focus:outline-none focus:border-navy focus:bg-white transition" />
+        <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" id="pinDigit2" autocomplete="off" aria-label="PIN digit 3"
+          class="w-14 h-16 rounded-2xl bg-cream border-2 border-navy/20 text-center font-display font-extrabold text-2xl text-navy focus:outline-none focus:border-navy focus:bg-white transition" />
+      </div>
+
+      <p id="pinErrorMsg" class="hidden text-xs font-extrabold text-rose-600">
+        Incorrect PIN. Try again!
+      </p>
+
+      <button type="button" onclick="verifyRoomPin()" class="w-full py-3.5 px-4 rounded-2xl bg-navy hover:bg-navySoft text-white text-xs sm:text-sm font-extrabold shadow-sm transition active:scale-95">
+        Enter Flat →
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== ONE-TIME LOCKED IDENTITY MODAL ==================== -->
+  <div id="identityModal" class="hidden fixed inset-0 z-50 bg-navy/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-navy/15 shadow-2xl space-y-5">
+      <div class="text-center space-y-1.5">
+        <div class="w-12 h-12 rounded-2xl bg-rulesBg border border-rulesBorder text-2xl flex items-center justify-center mx-auto">
+          🔒
+        </div>
+        <h2 class="font-display font-extrabold text-xl text-navy">Who are you?</h2>
+        <p class="text-xs text-navy/70 leading-relaxed">
+          Choose your profile once. It will be <strong>permanently locked on this device</strong> so nobody can change it or mark duties under your name.
+        </p>
+      </div>
+
+      <div class="space-y-2.5" id="identityOptionsList">
+        <button type="button" data-name="Altamash" onclick="selectIdentityCandidate('Altamash')" class="id-option-card w-full p-3.5 rounded-2xl bg-altamashBg/60 hover:bg-altamashBg border-2 border-altamashText/15 flex items-center justify-between transition text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-altamashBg text-altamashText font-display font-extrabold text-sm flex items-center justify-center border border-altamashText/25">AL</span>
+            <div>
+              <p class="font-display font-extrabold text-sm text-navy">Altamash</p>
+              <p class="text-[11px] font-semibold text-altamashText/80">Flatmate • Blue Tag</p>
+            </div>
+          </div>
+          <span class="id-radio text-lg opacity-40">⚪</span>
+        </button>
+
+        <button type="button" data-name="Akshay" onclick="selectIdentityCandidate('Akshay')" class="id-option-card w-full p-3.5 rounded-2xl bg-akshayBg/60 hover:bg-akshayBg border-2 border-akshayText/15 flex items-center justify-between transition text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-akshayBg text-akshayText font-display font-extrabold text-sm flex items-center justify-center border border-akshayText/25">AK</span>
+            <div>
+              <p class="font-display font-extrabold text-sm text-navy">Akshay</p>
+              <p class="text-[11px] font-semibold text-akshayText/80">Flatmate • Green Tag</p>
+            </div>
+          </div>
+          <span class="id-radio text-lg opacity-40">⚪</span>
+        </button>
+
+        <button type="button" data-name="Subhranshu" onclick="selectIdentityCandidate('Subhranshu')" class="id-option-card w-full p-3.5 rounded-2xl bg-subhranshuBg/60 hover:bg-subhranshuBg border-2 border-subhranshuText/15 flex items-center justify-between transition text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-subhranshuBg text-subhranshuText font-display font-extrabold text-sm flex items-center justify-center border border-subhranshuText/25">SU</span>
+            <div>
+              <p class="font-display font-extrabold text-sm text-navy">Subhranshu</p>
+              <p class="text-[11px] font-semibold text-subhranshuText/80">Flatmate • Purple Tag</p>
+            </div>
+          </div>
+          <span class="id-radio text-lg opacity-40">⚪</span>
+        </button>
+      </div>
+
+      <button type="button" id="lockProfileConfirmBtn" disabled onclick="confirmLockProfile()" class="w-full py-3.5 px-4 rounded-2xl bg-navy/30 text-white text-xs sm:text-sm font-extrabold cursor-not-allowed transition">
+        Select your name to Lock My Profile
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== SWAP DUTY MODAL ==================== -->
+  <div id="swapModal" class="hidden fixed inset-0 z-50 bg-navy/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-navy/15 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg text-navy">🔄 Swap Duty (Rule #6)</h3>
+        <button type="button" onclick="closeSwapModal()" class="w-8 h-8 rounded-full bg-cream hover:bg-navy/10 text-navy font-bold">✕</button>
+      </div>
+      <p class="text-xs text-navy/70">If unavailable, inform and swap with a roommate for the selected date.</p>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">Duty to Swap</label>
+          <select id="swapDutySelect" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-navy/15 text-sm font-bold text-navy focus:outline-none">
+            <option value="kitchen">Daily Kitchen Maintenance</option>
+            <option value="basin">Basin Net Cleaning</option>
+            <option value="dustbin">Dustbin Management</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">Who is covering this duty?</label>
+          <select id="swapPersonSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-navy/15 text-sm font-bold text-navy focus:outline-none">
+            <option value="Altamash">Altamash</option>
+            <option value="Akshay">Akshay</option>
+            <option value="Subhranshu">Subhranshu</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">Swap Note (Optional)</label>
+          <input type="text" id="swapNoteInput" placeholder="e.g., Akshay covering for Altamash" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-navy/15 text-xs sm:text-sm text-navy focus:outline-none" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeSwapModal()" class="px-4 py-2.5 rounded-xl bg-cream text-xs font-bold text-navy">Cancel</button>
+        <button type="button" onclick="confirmSwapDuty()" class="px-5 py-2.5 rounded-xl bg-navy text-white text-xs font-extrabold shadow-xs">Save Swap</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST BANNER ==================== -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300 w-[92%] max-w-md">
+    <div class="bg-navy text-white px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold shadow-xl flex items-center justify-center gap-2 text-center">
+      <span id="toastEmoji">✨</span>
+      <span id="toastText">Saved!</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // Storage Keys & Room PIN
+    const ROSTER_STORAGE_KEY = "flat_aals_roster_v2";
+    const LOCKED_USER_KEY = "flat_aals_locked_user";
+    const PIN_UNLOCKED_KEY = "flat_aals_pin_unlocked";
+    const REQUIRED_ROOM_PIN = "027";
+
+    // Constants
+    const ROOMMATES = ["Altamash", "Akshay", "Subhranshu"];
+    const AALS_CYCLE = ["Akshay", "Altamash", "Subhranshu"]; // AALS rotation: Akshay - Altamash - Subhranshu
+
+    const KITCHEN_BY_DOW = {
+      1: "Altamash",   // Monday
+      2: "Akshay",     // Tuesday
+      3: "Subhranshu", // Wednesday
+      4: "Altamash",   // Thursday
+      5: "Akshay",     // Friday
+      6: "Subhranshu", // Saturday
+      0: "Break Day!"  // Sunday
+    };
+
+    const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
+
+    // 5-Day Monthly Interval (No collision with Dustbin schedule)
+    const BASIN_SCHEDULE = [
+      { day: 3,  label: "3rd of every month",  person: "Subhranshu" },
+      { day: 8,  label: "8th of every month",  person: "Akshay" },
+      { day: 13, label: "13th of every month", person: "Altamash" },
+      { day: 18, label: "18th of every month", person: "Subhranshu" },
+      { day: 23, label: "23rd of every month", person: "Akshay" },
+      { day: 28, label: "28th of every month", person: "Altamash" }
+    ];
+
+    const DUSTBIN_SCHEDULE = [
+      { label: "5th of every month",       isMatch: (d, last) => d === 5,    person: "Altamash" },
+      { label: "10th of every month",      isMatch: (d, last) => d === 10,   person: "Subhranshu" },
+      { label: "15th of every month",      isMatch: (d, last) => d === 15,   person: "Akshay" },
+      { label: "20th of every month",      isMatch: (d, last) => d === 20,   person: "Altamash" },
+      { label: "25th of every month",      isMatch: (d, last) => d === 25,   person: "Subhranshu" },
+      { label: "Last day of every month",  isMatch: (d, last) => d === last, person: "Akshay" }
+    ];
+
+    const FLAT_RULES = [
+      "Complete your assigned duty without reminders.",
+      "Daily kitchen maintenance is compulsory (even if you didn't cook).",
+      "Clean the basin net on your assigned day.",
+      "Follow the dustbin schedule strictly.",
+      "Don't leave plastic bags, waste or dirty utensils for others.",
+      "If unavailable, inform and swap with a roommate.",
+      "Keep the flat clean and organised for everyone.",
+      "Pay rent before 2nd of every month."
+    ];
+
+    // Default Roster State
+    function createDefaultState() {
+      return {
+        updatedAt: 0,
+        utensilsIndex: 0, // 0 = Akshay, 1 = Altamash, 2 = Subhranshu
+        utensilsTotal: 0,
+        washLogs: [],     // [{ person, by, timeStr }]
+        completions: {},  // { "YYYY-MM-DD": { kitchen: { done, by, time }, basin: {...}, dustbin: {...} } }
+        swaps: {},        // { "YYYY-MM-DD": { kitchen: "Akshay", basin: "...", dustbin: "..." } }
+        notes: {},        // { "YYYY-MM-DD": "Note text" }
+        rentPaid: {},     // { "YYYY-MM": { Altamash: false, Akshay: false, Subhranshu: false } }
+        activityLog: []   // [{ actor, text, timeStr }]
+      };
+    }
+
+    let appState = createDefaultState();
+    let lockedUser = null;
+    let candidateUser = null;
+    let selectedDateStr = getLocalDateStr(new Date());
+
+    // Safe Base64 UTF-8 Helpers for URL Hash State Sync
+    function encodeStateToBase64(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let binString = "";
+      for (let i = 0; i < bytes.length; i++) {
+        binString += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binString).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeBase64ToState(b64Url) {
+      try {
+        let b64 = b64Url.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const binString = atob(b64);
+        const bytes = new Uint8Array(binString.length);
+        for (let i = 0; i < binString.length; i++) {
+          bytes[i] = binString.charCodeAt(i);
+        }
+        const json = new TextDecoder().decode(bytes);
+        const parsed = JSON.parse(json);
+        if (parsed && typeof parsed === "object") {
+          return parsed;
+        }
+      } catch (e) {
+        console.warn("Could not decode URL state hash:", e);
+      }
+      return null;
+    }
+
+    // Load & Merge State from localStorage + URL Hash (#state=...)
+    function loadInitialState() {
+      let localData = null;
+      try {
+        const raw = localStorage.getItem(ROSTER_STORAGE_KEY);
+        if (raw) localData = JSON.parse(raw);
+      } catch (e) {
+        console.warn("localStorage read issue:", e);
+      }
+
+      let hashData = null;
+      const hash = window.location.hash || "";
+      if (hash.startsWith("#state=")) {
+        const encoded = hash.slice("#state=".length);
+        hashData = decodeBase64ToState(encoded);
+      }
+
+      const defaultSt = createDefaultState();
+      const localTs = localData && typeof localData.updatedAt === "number" ? localData.updatedAt : -1;
+      const hashTs = hashData && typeof hashData.updatedAt === "number" ? hashData.updatedAt : -1;
+
+      if (hashData && (localTs < 0 || hashTs > localTs)) {
+        // Apply newer or incoming shared state
+        appState = {
+          ...defaultSt,
+          ...localData,
+          ...hashData,
+          completions: { ...(localData?.completions || {}), ...(hashData.completions || {}) },
+          swaps: { ...(localData?.swaps || {}), ...(hashData.swaps || {}) },
+          notes: { ...(localData?.notes || {}), ...(hashData.notes || {}) },
+          rentPaid: { ...(localData?.rentPaid || {}), ...(hashData.rentPaid || {}) },
+          washLogs: Array.isArray(hashData.washLogs) ? hashData.washLogs : (localData?.washLogs || []),
+          activityLog: Array.isArray(hashData.activityLog) ? hashData.activityLog : (localData?.activityLog || [])
+        };
+        saveStateToStorage(false);
+        // Clean hash cleanly while preserving path so refresh uses localStorage cleanly
+        try {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        } catch (e) {}
+        const banner = document.getElementById("syncLoadedBanner");
+        if (banner) banner.classList.remove("hidden");
+      } else if (localData) {
+        appState = {
+          ...defaultSt,
+          ...localData
+        };
+      } else {
+        appState = defaultSt;
+        saveStateToStorage(false);
+      }
+    }
+
+    function saveStateToStorage(bumpTimestamp = true, activityText = null) {
+      if (bumpTimestamp) {
+        appState.updatedAt = Date.now();
+      }
+      if (activityText) {
+        const actor = lockedUser || "Flatmate";
+        const timeStr = formatShortTime(new Date());
+        appState.activityLog = [
+          { actor, text: activityText, timeStr },
+          ...(appState.activityLog || [])
+        ].slice(0, 30);
+      }
+
+      try {
+        localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(appState));
+        const statusEl = document.getElementById("savedStatusText");
+        if (statusEl) {
+          statusEl.textContent = `Saved locally (${formatShortTime(new Date())}) ✓`;
+        }
+      } catch (e) {
+        console.error("Failed to save to localStorage:", e);
+        showToast("Storage full or blocked by browser", "⚠️");
+      }
+      renderAll();
+    }
+
+    // 3-Digit Room PIN Gate & One-Time Locked Identity Logic
+    function initPinAndIdentityGate() {
+      let pinUnlocked = false;
+      try {
+        pinUnlocked = localStorage.getItem(PIN_UNLOCKED_KEY) === "true";
+      } catch (e) {}
+
+      try {
+        const saved = localStorage.getItem(LOCKED_USER_KEY);
+        if (saved && ROOMMATES.includes(saved)) {
+          lockedUser = saved;
+        }
+      } catch (e) {}
+
+      renderHeaderBadge();
+      setupPinInputs();
+
+      if (!pinUnlocked) {
+        document.getElementById("pinGateModal").classList.remove("hidden");
+        setTimeout(() => document.getElementById("pinDigit0")?.focus(), 80);
+      } else if (!lockedUser) {
+        document.getElementById("identityModal").classList.remove("hidden");
+      }
+    }
+
+    function setupPinInputs() {
+      const inputs = [
+        document.getElementById("pinDigit0"),
+        document.getElementById("pinDigit1"),
+        document.getElementById("pinDigit2")
+      ];
+      inputs.forEach((input, idx) => {
+        if (!input) return;
+        input.addEventListener("input", (e) => {
+          const clean = e.target.value.replace(/\D/g, "");
+          e.target.value = clean.slice(-1);
+          document.getElementById("pinErrorMsg")?.classList.add("hidden");
+          if (e.target.value && idx < inputs.length - 1) {
+            inputs[idx + 1].focus();
+          } else if (e.target.value && idx === inputs.length - 1) {
+            verifyRoomPin();
+          }
+        });
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace" && !e.target.value && idx > 0) {
+            inputs[idx - 1].focus();
+          } else if (e.key === "Enter") {
+            verifyRoomPin();
+          }
+        });
+      });
+    }
+
+    window.verifyRoomPin = function() {
+      const d0 = document.getElementById("pinDigit0")?.value || "";
+      const d1 = document.getElementById("pinDigit1")?.value || "";
+      const d2 = document.getElementById("pinDigit2")?.value || "";
+      const entered = `${d0}${d1}${d2}`;
+
+      if (entered === REQUIRED_ROOM_PIN) {
+        try {
+          localStorage.setItem(PIN_UNLOCKED_KEY, "true");
+        } catch (e) {}
+        document.getElementById("pinGateModal").classList.add("hidden");
+        showToast("Welcome to Flat Duty Roster!", "🔑");
+        if (!lockedUser) {
+          document.getElementById("identityModal").classList.remove("hidden");
+        }
+      } else {
+        const card = document.getElementById("pinGateCard");
+        const errMsg = document.getElementById("pinErrorMsg");
+        errMsg.classList.remove("hidden");
+        card.classList.remove("animate-shake");
+        void card.offsetWidth; // trigger reflow for repeat shake
+        card.classList.add("animate-shake");
+        ["pinDigit0", "pinDigit1", "pinDigit2"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        document.getElementById("pinDigit0")?.focus();
+      }
+    };
+
+    function renderHeaderBadge() {
+      const badge = document.getElementById("headerLockedBadge");
+      if (!badge) return;
+      if (lockedUser) {
+        badge.className = `inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold pastel-badge-${lockedUser}`;
+        badge.textContent = `🔒 ${lockedUser}`;
+      } else {
+        badge.className = "inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold bg-cream text-navy border border-navy/15";
+        badge.textContent = "🔒 Setup";
+      }
+    }
+
+    window.selectIdentityCandidate = function(name) {
+      if (!ROOMMATES.includes(name)) return;
+      candidateUser = name;
+      document.querySelectorAll(".id-option-card").forEach(card => {
+        const cardName = card.getAttribute("data-name");
+        const radio = card.querySelector(".id-radio");
+        if (cardName === name) {
+          card.classList.add("ring-2", "ring-navy", "scale-[1.01]");
+          if (radio) {
+            radio.textContent = "✅";
+            radio.classList.remove("opacity-40");
+          }
+        } else {
+          card.classList.remove("ring-2", "ring-navy", "scale-[1.01]");
+          if (radio) {
+            radio.textContent = "⚪";
+            radio.classList.add("opacity-40");
+          }
+        }
+      });
+
+      const btn = document.getElementById("lockProfileConfirmBtn");
+      btn.disabled = false;
+      btn.className = "w-full py-3.5 px-4 rounded-2xl bg-navy hover:bg-navySoft text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer transition";
+      btn.textContent = `🔒 Lock My Profile as ${name}`;
+    };
+
+    window.confirmLockProfile = function() {
+      if (!candidateUser || !ROOMMATES.includes(candidateUser)) return;
+      lockedUser = candidateUser;
+      try {
+        localStorage.setItem(LOCKED_USER_KEY, lockedUser);
+      } catch (e) {}
+      renderHeaderBadge();
+      document.getElementById("identityModal").classList.add("hidden");
+      showToast(`Profile locked as ${lockedUser}!`, "🔒");
+      saveStateToStorage(true, `locked device profile as ${lockedUser}`);
+    };
+
+    // Date & Schedule Helpers
+    function getLocalDateStr(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseLocalDateStr(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatShortTime(d) {
+      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatOrdinal(n) {
+      const s = ["th", "st", "nd", "rd"];
+      const v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    function getBadgeClass(person) {
+      if (person === "Altamash") return "pastel-badge-Altamash";
+      if (person === "Akshay") return "pastel-badge-Akshay";
+      if (person === "Subhranshu") return "pastel-badge-Subhranshu";
+      return "pastel-badge-Break";
+    }
+
+    function getDateContext(dateStr) {
+      const dateObj = parseLocalDateStr(dateStr);
+      const todayStr = getLocalDateStr(new Date());
+      const isToday = dateStr === todayStr;
+      const dow = dateObj.getDay();
+      const dom = dateObj.getDate();
+      const year = dateObj.getFullYear();
+      const monthIdx = dateObj.getMonth();
+      const monthKey = `${year}-${String(monthIdx + 1).padStart(2, "0")}`;
+      const lastDay = new Date(year, monthIdx + 1, 0).getDate();
+
+      const prettyFullDate = dateObj.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      });
+      const monthYearLabel = dateObj.toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric"
+      });
+
+      const daySwaps = appState.swaps[dateStr] || {};
+      const dayCompletions = appState.completions[dateStr] || {};
+
+      // Kitchen
+      const defaultKitchen = KITCHEN_BY_DOW[dow];
+      const kitchenPerson = daySwaps.kitchen || defaultKitchen;
+      const kitchenSwapped = Boolean(daySwaps.kitchen && daySwaps.kitchen !== defaultKitchen);
+
+      // Basin Net (3, 8, 13, 18, 23, 28)
+      const matchedBasin = BASIN_SCHEDULE.find(b => b.day === dom);
+      const defaultBasin = matchedBasin ? matchedBasin.person : null;
+      const basinPerson = daySwaps.basin || defaultBasin;
+      const basinSwapped = Boolean(daySwaps.basin);
+      const nextBasin = BASIN_SCHEDULE.find(b => b.day > dom) || BASIN_SCHEDULE[0];
+
+      // Dustbin (5, 10, 15, 20, 25, Last day)
+      const matchedDustbin = DUSTBIN_SCHEDULE.find(d => d.isMatch(dom, lastDay));
+      const defaultDustbin = matchedDustbin ? matchedDustbin.person : null;
+      const dustbinPerson = daySwaps.dustbin || defaultDustbin;
+      const dustbinSwapped = Boolean(daySwaps.dustbin);
+
+      // Find next dustbin date
+      const dustbinDays = [5, 10, 15, 20, 25, lastDay];
+      let nextDustbinDay = dustbinDays.find(d => d > dom);
+      let nextDustbinPerson = "";
+      if (nextDustbinDay) {
+        const rule = DUSTBIN_SCHEDULE.find(r => r.isMatch(nextDustbinDay, lastDay));
+        nextDustbinPerson = rule ? rule.person : "Altamash";
+      } else {
+        nextDustbinDay = 5;
+        nextDustbinPerson = "Altamash";
+      }
+
+      return {
+        dateStr,
+        dateObj,
+        isToday,
+        dow,
+        dom,
+        monthKey,
+        lastDay,
+        prettyFullDate,
+        monthYearLabel,
+        dayCompletions,
+        kitchen: { person: kitchenPerson, isBreak: kitchenPerson === "Break Day!", swapped: kitchenSwapped },
+        basin: { person: basinPerson, swapped: basinSwapped, next: nextBasin },
+        dustbin: {
+          person: dustbinPerson,
+          swapped: dustbinSwapped,
+          nextLabel: nextDustbinDay === lastDay ? `Last day (${formatOrdinal(lastDay)})` : formatOrdinal(nextDustbinDay),
+          nextPerson: nextDustbinPerson
+        }
+      };
+    }
+
+    // User Actions
+    window.onPreviewDateChange = function(val) {
+      if (!val) return;
+      selectedDateStr = val;
+      renderAll();
+    };
+
+    window.resetToToday = function() {
+      selectedDateStr = getLocalDateStr(new Date());
+      renderAll();
+    };
+
+    window.switchTab = function(tabName) {
+      ["today", "roster", "rules"].forEach(name => {
+        const section = document.getElementById(`tab-${name}`);
+        const btn = document.getElementById(`nav-${name}`);
+        if (name === tabName) {
+          section.classList.remove("hidden");
+          btn.className = "py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-navy text-white shadow-xs";
+        } else {
+          section.classList.add("hidden");
+          btn.className = "py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-navy/70 hover:text-navy";
+        }
+      });
+    };
+
+    window.toggleDailyDuty = function(dutyKey) {
+      if (!lockedUser) {
+        document.getElementById("identityModal").classList.remove("hidden");
+        return;
+      }
+      const ctx = getDateContext(selectedDateStr);
+      if (!appState.completions[selectedDateStr]) {
+        appState.completions[selectedDateStr] = {};
+      }
+      const existing = appState.completions[selectedDateStr][dutyKey];
+      const dutyNames = {
+        kitchen: "Daily Kitchen Maintenance",
+        basin: "Basin Net Cleaning",
+        dustbin: "Dustbin Management"
+      };
+      const assignedPerson = ctx[dutyKey]?.person || lockedUser;
+
+      if (existing && existing.done) {
+        delete appState.completions[selectedDateStr][dutyKey];
+        showToast(`Unmarked ${dutyNames[dutyKey]}`, "↩️");
+        saveStateToStorage(true, `unchecked ${dutyNames[dutyKey]} for ${selectedDateStr}`);
+      } else {
+        const timeStr = formatShortTime(new Date());
+        appState.completions[selectedDateStr][dutyKey] = {
+          done: true,
+          by: lockedUser,
+          forPerson: assignedPerson,
+          time: timeStr
+        };
+        showToast(`${dutyNames[dutyKey]} marked Done!`, "✅");
+        saveStateToStorage(true, `completed ${dutyNames[dutyKey]} (${assignedPerson}) for ${selectedDateStr}`);
+      }
+    };
+
+    window.saveDailyNote = function() {
+      const input = document.getElementById("dailyNoteInput");
+      const text = input.value.trim();
+      if (!text) {
+        delete appState.notes[selectedDateStr];
+        showToast("Note cleared", "🗑️");
+        saveStateToStorage(true, `cleared note for ${selectedDateStr}`);
+        return;
+      }
+      appState.notes[selectedDateStr] = text;
+      input.value = "";
+      showToast("Note saved!", "📝");
+      saveStateToStorage(true, `added note on ${selectedDateStr}: "${text}"`);
+    };
+
+    window.advanceUtensilsRotation = function() {
+      if (!lockedUser) {
+        document.getElementById("identityModal").classList.remove("hidden");
+        return;
+      }
+      const currentIdx = appState.utensilsIndex % AALS_CYCLE.length;
+      const washedPerson = AALS_CYCLE[currentIdx];
+      const nextIdx = (currentIdx + 1) % AALS_CYCLE.length;
+      const nextPerson = AALS_CYCLE[nextIdx];
+      const timeStr = `${new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" })}, ${formatShortTime(new Date())}`;
+
+      appState.utensilsIndex = nextIdx;
+      appState.utensilsTotal = (appState.utensilsTotal || 0) + 1;
+      appState.washLogs = [
+        { person: washedPerson, by: lockedUser, timeStr },
+        ...(appState.washLogs || [])
+      ].slice(0, 5);
+
+      showToast(`${washedPerson} washed! Next up: ${nextPerson}`, "🍽️");
+      saveStateToStorage(true, `logged Utensils Washed for ${washedPerson} → Next: ${nextPerson}`);
+    };
+
+    window.toggleRentPaid = function(person, monthKeyOverride = null) {
+      if (!lockedUser) {
+        document.getElementById("identityModal").classList.remove("hidden");
+        return;
+      }
+      const ctx = getDateContext(selectedDateStr);
+      const targetMonth = monthKeyOverride || ctx.monthKey;
+      if (!appState.rentPaid[targetMonth]) {
+        appState.rentPaid[targetMonth] = { Altamash: false, Akshay: false, Subhranshu: false };
+      }
+      const nextVal = !appState.rentPaid[targetMonth][person];
+      appState.rentPaid[targetMonth][person] = nextVal;
+
+      showToast(nextVal ? `${person}: Rent marked Paid ✓` : `${person}: Rent marked Pending`, nextVal ? "💸" : "⏳");
+      saveStateToStorage(true, `marked ${person}'s rent ${nextVal ? "Paid ✓" : "Pending"} (${targetMonth})`);
+    };
+
+    // Swap Modal Actions
+    window.openSwapModal = function() {
+      document.getElementById("swapModal").classList.remove("hidden");
+    };
+    window.closeSwapModal = function() {
+      document.getElementById("swapModal").classList.add("hidden");
+    };
+    window.confirmSwapDuty = function() {
+      const duty = document.getElementById("swapDutySelect").value;
+      const person = document.getElementById("swapPersonSelect").value;
+      const note = document.getElementById("swapNoteInput").value.trim();
+
+      if (!appState.swaps[selectedDateStr]) {
+        appState.swaps[selectedDateStr] = {};
+      }
+      appState.swaps[selectedDateStr][duty] = person;
+      if (note) {
+        appState.notes[selectedDateStr] = note;
+      }
+
+      document.getElementById("swapNoteInput").value = "";
+      closeSwapModal();
+      const dutyLabel = { kitchen: "Kitchen Maintenance", basin: "Basin Net Cleaning", dustbin: "Dustbin Management" }[duty];
+      showToast(`Swapped ${dutyLabel} to ${person}`, "🔄");
+      saveStateToStorage(true, `swapped ${dutyLabel} on ${selectedDateStr} to ${person}${note ? ` (${note})` : ""}`);
+    };
+
+    // Share Sync Link (#state=...)
+    window.shareSyncLink = function() {
+      // Export clean roster state without personal lockedUser
+      const exportPayload = {
+        updatedAt: appState.updatedAt || Date.now(),
+        utensilsIndex: appState.utensilsIndex,
+        utensilsTotal: appState.utensilsTotal,
+        washLogs: appState.washLogs,
+        completions: appState.completions,
+        swaps: appState.swaps,
+        notes: appState.notes,
+        rentPaid: appState.rentPaid,
+        activityLog: appState.activityLog
+      };
+      const encoded = encodeStateToBase64(exportPayload);
+      const baseUrl = window.location.href.split("#")[0];
+      const shareUrl = `${baseUrl}#state=${encoded}`;
+
+      copyToClipboard(
+        shareUrl,
+        "Sync link copied! Paste in WhatsApp so Akshay & Subhranshu see your updates",
+        "🔗"
+      );
+    };
+
+    // Copy WhatsApp Summary
+    window.copyWhatsAppUpdate = function() {
+      const ctx = getDateContext(selectedDateStr);
+      const currentUtensils = AALS_CYCLE[appState.utensilsIndex % AALS_CYCLE.length];
+      const nextUtensils = AALS_CYCLE[(appState.utensilsIndex + 1) % AALS_CYCLE.length];
+      const rentMap = appState.rentPaid[ctx.monthKey] || {};
+      const pendingRent = ROOMMATES.filter(r => !rentMap[r]);
+
+      const kitchenDone = ctx.dayCompletions.kitchen?.done ? "✅" : "⏳";
+      const basinDone = ctx.dayCompletions.basin?.done ? "✅" : "⏳";
+      const dustbinDone = ctx.dayCompletions.dustbin?.done ? "✅" : "⏳";
+
+      const lines = [
+        `🏠 *Flat Duty Roster — ${ctx.prettyFullDate}*`,
+        `• 👨‍🍳 *Kitchen:* ${ctx.kitchen.person} ${ctx.kitchen.isBreak ? "😊" : kitchenDone}`,
+        ctx.basin.person
+          ? `• 🚰 *Basin Net:* ${ctx.basin.person} ${basinDone}`
+          : `• 🚰 *Basin Net:* None today (Next: ${formatOrdinal(ctx.basin.next.day)} — ${ctx.basin.next.person})`,
+        ctx.dustbin.person
+          ? `• 🗑️ *Dustbin:* ${ctx.dustbin.person} ${dustbinDone}`
+          : `• 🗑️ *Dustbin:* None today (Next: ${ctx.dustbin.nextLabel} — ${ctx.dustbin.nextPerson})`,
+        `• 🍲 *Utensils (AALS):* ${currentUtensils}'s turn (Next: ${nextUtensils})`,
+        pendingRent.length > 0
+          ? `• 💸 *Rent (Before 2nd):* Pending for ${pendingRent.join(", ")}`
+          : `• 💸 *Rent (${ctx.monthYearLabel}):* All Paid! ✅`
+      ];
+
+      if (appState.notes[selectedDateStr]) {
+        lines.push(`• 📝 *Note:* ${appState.notes[selectedDateStr]}`);
+      }
+
+      copyToClipboard(lines.join("\n"), "WhatsApp update copied! Ready to paste in group chat", "💬");
+    };
+
+    function copyToClipboard(text, successMessage, icon = "✨") {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMessage, icon);
+        }).catch(() => {
+          fallbackExecCopy(text, successMessage, icon);
+        });
+      } else {
+        fallbackExecCopy(text, successMessage, icon);
+      }
+    }
+
+    function fallbackExecCopy(text, successMessage, icon) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMessage, icon);
+      } catch (e) {
+        showToast("Could not copy automatically", "⚠️");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(message, emoji = "✨") {
+      const banner = document.getElementById("toastBanner");
+      document.getElementById("toastText").textContent = message;
+      document.getElementById("toastEmoji").textContent = emoji;
+      banner.classList.remove("opacity-0");
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        banner.classList.add("opacity-0");
+      }, 3200);
+    }
+
+    // ==================== RENDERING ====================
+    function renderAll() {
+      const ctx = getDateContext(selectedDateStr);
+      renderHeaderDateBar(ctx);
+      renderKitchenCard(ctx);
+      renderUtensilsCard();
+      renderBasinAndDustbinCards(ctx);
+      renderRentTrackerCard(ctx);
+      renderFullRosterTab(ctx);
+      renderRentAndRulesTab(ctx);
+    }
+
+    function renderHeaderDateBar(ctx) {
+      document.getElementById("selectedDateHeading").textContent = ctx.prettyFullDate;
+      document.getElementById("datePreviewPicker").value = ctx.dateStr;
+
+      const tag = document.getElementById("dateContextTag");
+      const resetBtn = document.getElementById("resetTodayBtn");
+      if (ctx.isToday) {
+        tag.textContent = "TODAY";
+        tag.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-altamashBg text-altamashText";
+        resetBtn.classList.add("hidden");
+      } else {
+        tag.textContent = "PREVIEW DATE";
+        tag.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rulesBg text-navy border border-rulesBorder";
+        resetBtn.classList.remove("hidden");
+      }
+    }
+
+    function renderKitchenCard(ctx) {
+      const badge = document.getElementById("kitchenPersonBadge");
+      badge.textContent = ctx.kitchen.isBreak ? "😊 Break Day!" : ctx.kitchen.person;
+      badge.className = `px-4 py-1.5 rounded-full text-sm font-extrabold ${getBadgeClass(ctx.kitchen.person)}`;
+
+      const swappedTag = document.getElementById("kitchenSwappedTag");
+      if (ctx.kitchen.swapped) {
+        swappedTag.classList.remove("hidden");
+      } else {
+        swappedTag.classList.add("hidden");
+      }
+
+      const doneInfo = ctx.dayCompletions.kitchen;
+      const metaEl = document.getElementById("kitchenCompletionMeta");
+      const btn = document.getElementById("kitchenDoneBtn");
+
+      if (ctx.kitchen.isBreak) {
+        metaEl.textContent = "Sunday Break Day — no scheduled kitchen duty";
+        btn.classList.add("hidden");
+      } else {
+        btn.classList.remove("hidden");
+        if (doneInfo && doneInfo.done) {
+          metaEl.textContent = `Completed by ${doneInfo.by} at ${doneInfo.time}`;
+          btn.textContent = "✅ Done (Tap to Undo)";
+          btn.className = "w-full sm:w-auto px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold border transition active:scale-95 bg-akshayBg border-akshayText/25 text-akshayText";
+        } else {
+          metaEl.textContent = "Not completed yet";
+          btn.textContent = "⬜ Mark Done";
+          btn.className = "w-full sm:w-auto px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold border transition active:scale-95 bg-cream hover:bg-akshayBg/50 border-navy/15 text-navy";
+        }
+      }
+
+      const noteEl = document.getElementById("savedDailyNoteDisplay");
+      const noteText = appState.notes[selectedDateStr];
+      if (noteText) {
+        noteEl.textContent = `📝 Note: ${noteText}`;
+        noteEl.classList.remove("hidden");
+      } else {
+        noteEl.classList.add("hidden");
+      }
+    }
+
+    function renderUtensilsCard() {
+      const currentIdx = appState.utensilsIndex % AALS_CYCLE.length;
+      const currentPerson = AALS_CYCLE[currentIdx];
+      const nextPerson = AALS_CYCLE[(currentIdx + 1) % AALS_CYCLE.length];
+
+      document.getElementById("utensilsWashCounterBadge").textContent = `${appState.utensilsTotal || 0} washes`;
+
+      const badge = document.getElementById("utensilsCurrentBadge");
+      badge.textContent = currentPerson;
+      badge.className = `px-4 py-1 rounded-full text-sm font-extrabold ${getBadgeClass(currentPerson)}`;
+      document.getElementById("utensilsNextLabel").textContent = `Next up: ${nextPerson}`;
+
+      // Render 3-step visual cycle
+      const track = document.getElementById("aalsCycleTrack");
+      track.innerHTML = AALS_CYCLE.map((person, idx) => {
+        const active = idx === currentIdx;
+        return `
+          <div class="rounded-2xl p-3 text-center border transition ${
+            active
+              ? `${getBadgeClass(person)} ring-2 ring-navy/30 shadow-xs`
+              : "bg-cream/80 border-navy/10 text-navy/55"
+          }">
+            <div class="text-[10px] font-bold uppercase tracking-wider opacity-75">Turn ${idx + 1}</div>
+            <div class="font-display font-extrabold text-xs sm:text-sm mt-0.5">${person}</div>
+            <div class="text-[10px] font-extrabold mt-1">${active ? "🧽 CURRENT" : "Waiting"}</div>
+          </div>
+        `;
+      }).join("");
+
+      // Render Last 5 Wash Logs
+      const logsEl = document.getElementById("utensilsLogsList");
+      const logs = appState.washLogs || [];
+      if (logs.length === 0) {
+        logsEl.innerHTML = `<p class="text-xs text-navy/50 italic">No washes logged yet. Tap "Mark Washed & Next →" after washing!</p>`;
+      } else {
+        logsEl.innerHTML = logs.map(log => `
+          <div class="flex items-center justify-between gap-2 text-xs px-3 py-2 rounded-xl bg-cream border border-navy/5">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${getBadgeClass(log.person)}">${log.person}</span>
+              <span class="text-navy/75 font-medium">washed utensils (logged by ${log.by})</span>
+            </div>
+            <span class="text-[11px] font-semibold text-navy/50 shrink-0">${log.timeStr}</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    function renderBasinAndDustbinCards(ctx) {
+      // Basin Net Card
+      const basinCard = document.getElementById("basinCard");
+      const basinStatus = document.getElementById("basinStatusArea");
+      const basinAction = document.getElementById("basinActionArea");
+      const basinDone = ctx.dayCompletions.basin;
+
+      if (ctx.basin.person) {
+        basinCard.classList.add("ring-2", "ring-navy/20");
+        basinStatus.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="px-3.5 py-1 rounded-full text-sm font-extrabold ${getBadgeClass(ctx.basin.person)}">${ctx.basin.person}</span>
+            <span class="text-[11px] font-extrabold text-amber-700 bg-rulesBg px-2 py-0.5 rounded-full">Due Today (${formatOrdinal(ctx.dom)})</span>
+          </div>
+          <p class="text-xs text-navy/65 mt-2">
+            ${basinDone?.done ? `Cleaned by ${basinDone.by} at ${basinDone.time}` : "Clean the washbasin net today."}
+          </p>
+        `;
+        basinAction.innerHTML = `
+          <button type="button" onclick="toggleDailyDuty('basin')" class="w-full py-2.5 px-4 rounded-2xl text-xs font-extrabold border transition active:scale-95 ${
+            basinDone?.done
+              ? "bg-akshayBg border-akshayText/25 text-akshayText"
+              : "bg-navy text-white border-navy"
+          }">
+            ${basinDone?.done ? "✅ Basin Net Cleaned (Undo)" : "🚰 Mark Basin Net Cleaned"}
+          </button>
+        `;
+      } else {
+        basinCard.classList.remove("ring-2", "ring-navy/20");
+        basinStatus.innerHTML = `
+          <p class="text-sm font-extrabold text-navy/55">No basin duty today</p>
+          <div class="mt-2 p-2.5 rounded-2xl bg-cream border border-navy/10 flex items-center justify-between">
+            <span class="text-xs font-bold text-navy/70">Next: ${formatOrdinal(ctx.basin.next.day)}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${getBadgeClass(ctx.basin.next.person)}">${ctx.basin.next.person}</span>
+          </div>
+        `;
+        basinAction.innerHTML = `
+          <p class="text-[11px] text-navy/50 font-medium">Schedule: 3rd, 8th, 13th, 18th, 23rd, 28th</p>
+        `;
+      }
+
+      // Dustbin Card
+      const dustbinCard = document.getElementById("dustbinCard");
+      const dustbinStatus = document.getElementById("dustbinStatusArea");
+      const dustbinAction = document.getElementById("dustbinActionArea");
+      const dustbinDone = ctx.dayCompletions.dustbin;
+
+      if (ctx.dustbin.person) {
+        dustbinCard.classList.add("ring-2", "ring-navy/20");
+        dustbinStatus.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="px-3.5 py-1 rounded-full text-sm font-extrabold ${getBadgeClass(ctx.dustbin.person)}">${ctx.dustbin.person}</span>
+            <span class="text-[11px] font-extrabold text-amber-700 bg-rulesBg px-2 py-0.5 rounded-full">Due Today (${formatOrdinal(ctx.dom)})</span>
+          </div>
+          <p class="text-xs text-navy/65 mt-2">
+            ${dustbinDone?.done ? `Taken out by ${dustbinDone.by} at ${dustbinDone.time}` : "Take out the dustbin today."}
+          </p>
+        `;
+        dustbinAction.innerHTML = `
+          <button type="button" onclick="toggleDailyDuty('dustbin')" class="w-full py-2.5 px-4 rounded-2xl text-xs font-extrabold border transition active:scale-95 ${
+            dustbinDone?.done
+              ? "bg-akshayBg border-akshayText/25 text-akshayText"
+              : "bg-navy text-white border-navy"
+          }">
+            ${dustbinDone?.done ? "✅ Dustbin Taken Out (Undo)" : "🗑️ Mark Dustbin Taken Out"}
+          </button>
+        `;
+      } else {
+        dustbinCard.classList.remove("ring-2", "ring-navy/20");
+        dustbinStatus.innerHTML = `
+          <p class="text-sm font-extrabold text-navy/55">No dustbin duty today</p>
+          <div class="mt-2 p-2.5 rounded-2xl bg-cream border border-navy/10 flex items-center justify-between">
+            <span class="text-xs font-bold text-navy/70">Next: ${ctx.dustbin.nextLabel}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${getBadgeClass(ctx.dustbin.nextPerson)}">${ctx.dustbin.nextPerson}</span>
+          </div>
+        `;
+        dustbinAction.innerHTML = `
+          <p class="text-[11px] text-navy/50 font-medium">Schedule: 5th, 10th, 15th, 20th, 25th, Last day</p>
+        `;
+      }
+    }
+
+    function renderRentTrackerCard(ctx) {
+      document.getElementById("rentActiveMonthBadge").textContent = ctx.monthYearLabel;
+      const rentMap = appState.rentPaid[ctx.monthKey] || {};
+      const anyUnpaid = ROOMMATES.some(p => !rentMap[p]);
+      const isUrgentWindow = ctx.dom >= 28 || ctx.dom <= 2;
+
+      const urgencyBadge = document.getElementById("rentUrgencyBadge");
+      if (isUrgentWindow && anyUnpaid) {
+        urgencyBadge.classList.remove("hidden");
+      } else {
+        urgencyBadge.classList.add("hidden");
+      }
+
+      const container = document.getElementById("rentPillsContainer");
+      container.innerHTML = ROOMMATES.map(person => {
+        const paid = Boolean(rentMap[person]);
+        return `
+          <button type="button" onclick="toggleRentPaid('${person}')" class="p-3.5 rounded-2xl border text-left transition active:scale-95 flex items-center justify-between ${
+            paid
+              ? "bg-akshayBg/70 border-akshayText/25"
+              : "bg-rulesBg/50 hover:bg-rulesBg border-rulesBorder"
+          }">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${getBadgeClass(person)}">${person}</span>
+              <p class="text-xs font-extrabold mt-1.5 ${paid ? "text-akshayText" : "text-amber-800"}">
+                ${paid ? "Paid ✓" : "Pending"}
+              </p>
+            </div>
+            <span class="text-lg">${paid ? "✅" : "⏳"}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderFullRosterTab(ctx) {
+      // Kitchen Table
+      const kitchenTbody = document.getElementById("fullKitchenTable");
+      kitchenTbody.innerHTML = WEEK_ORDER.map(dow => {
+        const person = KITCHEN_BY_DOW[dow];
+        const isCurrentDow = dow === ctx.dow;
+        return `
+          <tr class="${isCurrentDow ? "bg-rulesBg/40" : ""}">
+            <td class="py-3 px-5 font-bold text-navy">
+              ${DAY_NAMES[dow]}
+              ${isCurrentDow ? '<span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-navy text-white">Selected</span>' : ""}
+            </td>
+            <td class="py-3 px-5">
+              <span class="px-3.5 py-1 rounded-full text-xs font-extrabold ${getBadgeClass(person)}">
+                ${person === "Break Day!" ? "😊 Break Day!" : person}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      // Basin Table
+      const basinTbody = document.getElementById("fullBasinTable");
+      basinTbody.innerHTML = BASIN_SCHEDULE.map(item => `
+        <div class="px-5 py-3 flex items-center justify-between ${item.day === ctx.dom ? "bg-rulesBg/40" : ""}">
+          <span class="text-xs sm:text-sm font-semibold text-navy">${item.label}</span>
+          <span class="px-3 py-0.5 rounded-full text-xs font-extrabold ${getBadgeClass(item.person)}">${item.person}</span>
+        </div>
+      `).join("");
+
+      // Dustbin Table
+      const dustbinTbody = document.getElementById("fullDustbinTable");
+      dustbinTbody.innerHTML = DUSTBIN_SCHEDULE.map(item => `
+        <div class="px-5 py-3 flex items-center justify-between ${item.isMatch(ctx.dom, ctx.lastDay) ? "bg-rulesBg/40" : ""}">
+          <span class="text-xs sm:text-sm font-semibold text-navy">${item.label}</span>
+          <span class="px-3 py-0.5 rounded-full text-xs font-extrabold ${getBadgeClass(item.person)}">${item.person}</span>
+        </div>
+      `).join("");
+
+      // Activity History
+      const logs = appState.activityLog || [];
+      document.getElementById("activityCountLabel").textContent = `${logs.length} entries`;
+      const listEl = document.getElementById("activityHistoryList");
+      if (logs.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-navy/50 italic">No activity recorded yet.</p>`;
+      } else {
+        listEl.innerHTML = logs.map(item => `
+          <div class="flex items-start justify-between gap-2 text-xs p-2.5 rounded-xl bg-cream border border-navy/5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${getBadgeClass(item.actor)}">${item.actor}</span>
+              <span class="text-navy/85 font-medium">${item.text}</span>
+            </div>
+            <span class="text-[11px] font-semibold text-navy/45 shrink-0">${item.timeStr}</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    function renderRentAndRulesTab(ctx) {
+      // Rent History (Current month + any previously tracked months)
+      const monthKeys = Array.from(new Set([ctx.monthKey, ...Object.keys(appState.rentPaid || {})])).sort().reverse();
+      const rentHistoryEl = document.getElementById("rentHistoryContainer");
+
+      rentHistoryEl.innerHTML = monthKeys.map(mKey => {
+        const [y, m] = mKey.split("-").map(Number);
+        const label = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+        const map = appState.rentPaid[mKey] || {};
+        return `
+          <div class="p-4 rounded-2xl bg-cream border border-navy/10 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-extrabold text-sm text-navy">${label}</span>
+              <span class="text-[11px] font-bold text-navy/60">Tap name to toggle</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              ${ROOMMATES.map(person => {
+                const paid = Boolean(map[person]);
+                return `
+                  <button type="button" onclick="toggleRentPaid('${person}', '${mKey}')" class="py-2 px-2.5 rounded-xl text-xs font-extrabold border text-center transition ${
+                    paid
+                      ? "bg-akshayBg border-akshayText/25 text-akshayText"
+                      : "bg-white border-navy/15 text-amber-800"
+                  }">
+                    ${person}: ${paid ? "Paid ✓" : "Pending"}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // All 8 Rules
+      const rulesEl = document.getElementById("allRulesContainer");
+      rulesEl.innerHTML = FLAT_RULES.map((rule, idx) => `
+        <div class="flex items-start gap-3 p-3 rounded-2xl ${idx === 7 ? "bg-rulesBg/70 border border-rulesBorder" : "bg-cream border border-navy/5"}">
+          <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+            ${idx + 1}
+          </span>
+          <p class="text-xs sm:text-sm font-semibold text-navy leading-relaxed">${rule}</p>
+        </div>
+      `).join("");
+    }
+
+    // Boot Application
+    window.addEventListener("DOMContentLoaded", () => {
+      loadInitialState();
+      initPinAndIdentityGate();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
